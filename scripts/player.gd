@@ -101,6 +101,7 @@ func _build_player_visual() -> void:
         if model_scene:
             var model := model_scene.instantiate() as Node3D
             model.rotation.y = PI
+            _normalize_character_model(model, 1.78)
             visual_root.add_child(model)
             visual_animation = _find_animation_player(model)
             _play_visual_animation("Idle")
@@ -113,6 +114,35 @@ func _build_player_visual() -> void:
     muzzle_flash.light_energy = 0.0
     muzzle_flash.omni_range = 4.0
     visual_root.add_child(muzzle_flash)
+
+func _normalize_character_model(model: Node3D, target_height: float) -> void:
+    # CC0 GLB character packs may use very different units and pivots.
+    # Normalize every imported soldier to a consistent human height so it
+    # cannot render as a tiny speck or spawn below the ground.
+    var collected := [AABB(), false]
+    _collect_character_bounds(model, Transform3D.IDENTITY, collected)
+    if not collected[1]:
+        return
+    var bounds: AABB = collected[0]
+    if bounds.size.y < 0.05:
+        return
+    var factor := target_height / bounds.size.y
+    model.scale *= Vector3.ONE * factor
+    model.position.y -= bounds.position.y * factor
+
+func _collect_character_bounds(node: Node, parent_transform: Transform3D, result: Array) -> void:
+    var node_transform := parent_transform * node.transform if node is Node3D else parent_transform
+    if node is MeshInstance3D:
+        var mesh_instance := node as MeshInstance3D
+        if mesh_instance.mesh:
+            var transformed := mesh_instance.get_aabb() * node_transform
+            if result[1]:
+                result[0] = (result[0] as AABB).merge(transformed)
+            else:
+                result[0] = transformed
+                result[1] = true
+    for child in node.get_children():
+        _collect_character_bounds(child, node_transform, result)
 
 func _build_procedural_soldier() -> void:
     _soldier_part(Vector3(0, 1.05, 0), Vector3(0.62, 0.78, 0.36), Color(0.17, 0.25, 0.18))
