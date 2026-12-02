@@ -37,6 +37,11 @@ jobs:
       - name: Download CC0 soldier models for offline game
         run: bash tools/download_cc0_assets.sh
 
+      - name: Fix lobby helper parent type
+        run: |
+          sed -i 's/func _lobby_panel(parent: Control/func _lobby_panel(parent: Node/' scripts/lobby.gd
+          grep -n 'func _lobby_panel(parent: Node' scripts/lobby.gd
+
       - name: Validate project and import assets
         run: godot --headless --editor --path . --quit
 
