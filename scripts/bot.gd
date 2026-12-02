@@ -65,11 +65,11 @@ func _normalize_character_model(model: Node3D, target_height: float) -> void:
     model.position.y -= bounds.position.y * factor
 
 func _collect_character_bounds(node: Node, parent_transform: Transform3D, result: Array) -> void:
-    var node_transform := parent_transform * node.transform if node is Node3D else parent_transform
+    var node_transform: Transform3D = parent_transform * (node as Node3D).transform if node is Node3D else parent_transform
     if node is MeshInstance3D:
         var mesh_instance := node as MeshInstance3D
         if mesh_instance.mesh:
-            var transformed := mesh_instance.get_aabb() * node_transform
+            var transformed: AABB = mesh_instance.get_aabb() * node_transform
             if result[1]:
                 result[0] = (result[0] as AABB).merge(transformed)
             else:
