@@ -36,6 +36,7 @@ func _build_soldier() -> void:
         if model_scene:
             var model := model_scene.instantiate() as Node3D
             model.rotation.y = PI
+            _normalize_character_model(model, 1.78)
             visual_root.add_child(model)
             visual_animation = _find_animation_player(model)
             _play_visual_animation("Idle")
@@ -49,6 +50,33 @@ func _build_soldier() -> void:
     collision.shape = shape
     collision.position.y = 0.9
     add_child(collision)
+
+func _normalize_character_model(model: Node3D, target_height: float) -> void:
+    # Imported CC0 GLBs use different scales/pivots; keep all bots human-sized.
+    var collected := [AABB(), false]
+    _collect_character_bounds(model, Transform3D.IDENTITY, collected)
+    if not collected[1]:
+        return
+    var bounds: AABB = collected[0]
+    if bounds.size.y < 0.05:
+        return
+    var factor := target_height / bounds.size.y
+    model.scale *= Vector3.ONE * factor
+    model.position.y -= bounds.position.y * factor
+
+func _collect_character_bounds(node: Node, parent_transform: Transform3D, result: Array) -> void:
+    var node_transform := parent_transform * node.transform if node is Node3D else parent_transform
+    if node is MeshInstance3D:
+        var mesh_instance := node as MeshInstance3D
+        if mesh_instance.mesh:
+            var transformed := mesh_instance.get_aabb() * node_transform
+            if result[1]:
+                result[0] = (result[0] as AABB).merge(transformed)
+            else:
+                result[0] = transformed
+                result[1] = true
+    for child in node.get_children():
+        _collect_character_bounds(child, node_transform, result)
 
 func _build_procedural_soldier() -> void:
     _part(Vector3(0, 1.0, 0), Vector3(0.62, 0.78, 0.34), Color(0.23, 0.29, 0.22))
