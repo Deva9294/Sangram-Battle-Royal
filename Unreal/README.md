@@ -43,6 +43,11 @@ The blockout actor is deliberately a fast greybox so gameplay layout can be test
 - Add weapon sight alignment, recoil/spread, loot UI, parachute, zone visuals, bot cover/patrol, lobby, result and spectator flow.
 - Profile, cook/package Android ARM64, install and test on a physical device.
 
+## Cloud Android packaging
+A GitHub Actions workflow is provided at `.github/workflows/sangram-unreal-android.yml`. It packages an Android ARM64 Development build and uploads the output as a workflow artifact, but intentionally targets a self-hosted runner labelled `self-hosted, linux, x64, unreal-5-6, android`. GitHub-hosted runners do not include Unreal Engine 5.6 or its licensed build environment.
+
+Before dispatching that workflow, an administrator must register a Linux runner with those labels, install a licensed Unreal Engine 5.6 build/editor toolchain plus Android SDK/NDK, and set the repository Actions variable `UE_ROOT` to the engine installation path. Without that runner, the workflow will remain queued and no APK can be produced. This workflow does not replace the remaining compile, level, asset, HUD and device-QA gates above.
+
 ## Asset and performance policy
 Use original or properly licensed assets only; never copy PUBG/Free Fire characters, maps, logos, UI or audio. Track source and licence in ASSET_SOURCES.md. Keep high-resolution source art but use Android LODs, texture streaming, conservative foliage, limited dynamic shadows and device-scaled resolution.
 
