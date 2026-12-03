@@ -9,6 +9,9 @@ ASangramCharacter::ASangramCharacter()
     PrimaryActorTick.bCanEverTick = false;
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+
+    HealthComponent = CreateDefaultSubobject<USangramHealthComponent>(TEXT("HealthComponent"));
+    WeaponComponent = CreateDefaultSubobject<USangramWeaponComponent>(TEXT("WeaponComponent"));
     bUseControllerRotationPitch = false;
     bUseControllerRotationRoll = false;
     bUseControllerRotationYaw = false;
@@ -52,6 +55,8 @@ void ASangramCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &ASangramCharacter::StartSprint);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &ASangramCharacter::StopSprint);
+    PlayerInputComponent->BindAction(TEXT("Fire"), IE_Pressed, this, &ASangramCharacter::FireWeapon);
+    PlayerInputComponent->BindAction(TEXT("Reload"), IE_Pressed, this, &ASangramCharacter::ReloadWeapon);
 }
 
 void ASangramCharacter::MoveForward(float Value)
@@ -81,4 +86,14 @@ void ASangramCharacter::StartSprint()
 void ASangramCharacter::StopSprint()
 {
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
+
+void ASangramCharacter::FireWeapon()
+{
+    if (WeaponComponent) WeaponComponent->Fire();
+}
+
+void ASangramCharacter::ReloadWeapon()
+{
+    if (WeaponComponent) WeaponComponent->Reload();
 }
