@@ -29,7 +29,7 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 
 ## First gameplay foundation added
 - Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint.
-- Player character now owns health and weapon components; fire/reload are bound to keyboard and gamepad prototype inputs.
+- Player character owns health and weapon components; fire/reload are bound to keyboard/gamepad prototype inputs, with Blueprint-callable movement/look/fire/reload/jump/sprint wrappers exposed for a future touch HUD.
 - Prototype keyboard/gamepad input mappings for movement and camera look.
 - Native game mode selecting the SANGRAM character as its default pawn.
 - Reusable health component with damage, healing, health-change and death events.
