@@ -36,6 +36,7 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 - Basic hitscan weapon component with range/damage, fire-rate gate, magazine ammo and reload.
 - Shrinking safe-zone actor with configurable start/minimum radius and damage to pawns outside the circle.
 - Basic offline bot controller that detects the player pawn and chases to a preferred engagement distance using navigation.
+- Match lifecycle scaffolding: discovers pawns with a SANGRAM health component, tracks alive combatants, exposes a StartBattle call, and broadcasts the last-survivor result when combatants are eliminated.
 
 This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, map, bot combat/cover/patrol logic or final gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
 
@@ -44,5 +45,7 @@ This is still a greybox code foundation: the character has no soldier mesh, rig,
 - Add an `ASangramSafeZone` actor to a test level. Set its initial/minimum radius and shrink duration in Details; call `StartShrinking` from the match-start flow. It applies configured damage once per second to pawns outside its 2D radius.
 - Assign `ASangramBotController` as the AI Controller Class on a bot pawn/character and set Auto Possess AI to Placed in World or Spawned. Add a Nav Mesh Bounds Volume covering the playable area and build navigation. The current bot only acquires the player pawn and follows it; it does not yet shoot, take cover, patrol or loot.
 - `ASangramCharacter` creates its health and weapon components automatically. Bind health delegates to HUD/death flow in the future UI layer. Keyboard/gamepad fire and reload are wired; touch buttons still need to call the same functions. The weapon is a prototype line trace, not a final ballistics/recoil system.
+
+For the match loop, call `StartBattle` from the lobby/countdown flow after at least two pawns with `USangramHealthComponent` have spawned. Listen to `OnMatchFinished` for the winner and final alive count. Pawns without the health component are intentionally not counted. The current implementation does not yet include lobby countdown, teams, reconnect handling, spectator mode, or match-result UI.
 
 These systems are scaffolding and require Unreal Editor compilation, level setup and gameplay QA before use in a packaged build.
