@@ -1,0 +1,57 @@
+name: SANGRAM Unreal Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - unreal5-foundation
+    paths:
+      - "Unreal/**"
+      - ".github/workflows/sangram-unreal-android.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package-android:
+    # Unreal Engine is not preinstalled on GitHub-hosted runners. This job
+    # requires a licensed UE 5.6 self-hosted runner with Android SDK/NDK.
+    runs-on: [self-hosted, linux, x64, unreal-5-6, android]
+    timeout-minutes: 180
+    env:
+      PROJECT: ${{ github.workspace }}/Unreal/SANGRAM.uproject
+      UE_ROOT: ${{ vars.UE_ROOT }}
+      OUTPUT_DIR: ${{ github.workspace }}/Artifacts
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Verify Unreal and Android toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f "$PROJECT"
+          test -n "$UE_ROOT" || { echo "Repository variable UE_ROOT must point to the licensed Unreal Engine 5.6 installation."; exit 1; }
+          test -x "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh"
+          "$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" -version
+          test -n "${ANDROID_HOME:-}" -o -n "${ANDROID_SDK_ROOT:-}" || { echo "Android SDK environment is missing on the runner."; exit 1; }
+
+      - name: Package Android ARM64 development APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$OUTPUT_DIR"
+          "$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh" BuildCookRun \
+            -project="$PROJECT" \
+            -noP4 -utf8output \
+            -platform=Android -clientconfig=Development \
+            -build -cook -stage -pak -archive -package \
+            -archivedirectory="$OUTPUT_DIR"
+
+      - name: Upload packaged output
+        uses: actions/upload-artifact@v4
+        with:
+          name: SANGRAM-Unreal-Android-ARM64
+          path: Artifacts/**
+          if-no-files-found: error
+          retention-days: 14
