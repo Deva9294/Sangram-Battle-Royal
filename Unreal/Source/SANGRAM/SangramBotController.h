@@ -24,8 +24,16 @@ protected:
     UPROPERTY(EditDefaultsOnly, Category="Bot")
     float PreferredDistance = 700.0f;
 
+    UPROPERTY(EditDefaultsOnly, Category="Bot Combat")
+    float ShotDamage = 8.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category="Bot Combat")
+    float ShotInterval = 0.9f;
+
 private:
     float ThinkAccumulator = 0.0f;
+    float NextShotTime = 0.0f;
+
     UPROPERTY()
     TObjectPtr<APawn> TargetPawn;
 };
