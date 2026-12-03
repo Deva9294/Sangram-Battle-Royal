@@ -17,6 +17,27 @@ class SANGRAM_API ASangramCharacter : public ACharacter
 public:
     ASangramCharacter();
 
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileMoveForward(float Value);
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileMoveRight(float Value);
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileLook(FVector2D Delta);
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileFire();
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileReload();
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileJump();
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileSprint(bool bPressed);
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
