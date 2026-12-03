@@ -6,6 +6,7 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FSangramHealthChanged, float, CurrentHealth, float, MaxHealth);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSangramDied);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FSangramCombatantDied, AActor*, Combatant);
 
 UCLASS(ClassGroup=(SANGRAM), meta=(BlueprintSpawnableComponent))
 class SANGRAM_API USangramHealthComponent : public UActorComponent
@@ -29,6 +30,9 @@ public:
 
     UPROPERTY(BlueprintAssignable, Category="Health")
     FSangramDied OnDied;
+
+    UPROPERTY(BlueprintAssignable, Category="Health")
+    FSangramCombatantDied OnCombatantDied;
 
     UFUNCTION(BlueprintCallable, Category="Health")
     void ApplyDamage(float DamageAmount);
