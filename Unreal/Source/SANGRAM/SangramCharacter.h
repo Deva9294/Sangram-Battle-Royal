@@ -38,6 +38,12 @@ public:
     UFUNCTION(BlueprintCallable, Category = "Mobile Input")
     void MobileSprint(bool bPressed);
 
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileCrouch(bool bPressed);
+
+    UFUNCTION(BlueprintCallable, Category = "Mobile Input")
+    void MobileAim(bool bPressed);
+
 protected:
     virtual void BeginPlay() override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -48,6 +54,10 @@ protected:
     void LookCamera(float Value);
     void StartSprint();
     void StopSprint();
+    void StartCrouch();
+    void StopCrouch();
+    void StartAim();
+    void StopAim();
     void FireWeapon();
     void ReloadWeapon();
 
@@ -68,4 +78,19 @@ protected:
 
     UPROPERTY(EditDefaultsOnly, Category = "Movement")
     float SprintSpeed = 600.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Camera|Aim")
+    float DefaultCameraDistance = 340.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Camera|Aim")
+    float AimCameraDistance = 190.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Camera|Aim")
+    float DefaultFieldOfView = 90.0f;
+
+    UPROPERTY(EditDefaultsOnly, Category = "Camera|Aim")
+    float AimFieldOfView = 68.0f;
+
+private:
+    bool bIsAiming = false;
 };
