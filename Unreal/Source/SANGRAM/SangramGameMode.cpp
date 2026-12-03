@@ -1,9 +1,12 @@
 #include "SangramGameMode.h"
 #include "SangramCharacter.h"
+#include "SangramBotController.h"
 #include "SangramHealthComponent.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerStart.h"
+#include "Kismet/GameplayStatics.h"
 
 ASangramGameMode::ASangramGameMode()
 {
@@ -22,6 +25,29 @@ void ASangramGameMode::BeginPlay()
         for (TActorIterator<APawn> It(World); It; ++It)
         {
             RegisterCombatant(*It);
+        }
+
+        // A small offline practice match is spawned automatically so the
+        // project is playable without a backend or manually placed bot actors.
+        APawn* PlayerPawn = UGameplayStatics::GetPlayerPawn(this, 0);
+        FVector Center = PlayerPawn ? PlayerPawn->GetActorLocation() : FVector::ZeroVector;
+        Center.Z = PlayerPawn ? Center.Z : 120.0f;
+
+        for (int32 Index = 0; Index < PracticeBotCount; ++Index)
+        {
+            const float Angle = (2.0f * PI * Index) / FMath::Max(1, PracticeBotCount);
+            const FVector Offset(FMath::Cos(Angle) * PracticeBotSpawnRadius,
+                                 FMath::Sin(Angle) * PracticeBotSpawnRadius, 0.0f);
+            FActorSpawnParameters SpawnParams;
+            SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+            ASangramCharacter* Bot = World->SpawnActor<ASangramCharacter>(
+                ASangramCharacter::StaticClass(), Center + Offset, FRotator::ZeroRotator, SpawnParams);
+            if (Bot)
+            {
+                Bot->AIControllerClass = ASangramBotController::StaticClass();
+                Bot->AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+                Bot->SpawnDefaultController();
+            }
         }
     }
 }
@@ -51,8 +77,6 @@ void ASangramGameMode::RegisterCombatant(AActor* Combatant)
     AliveCombatantCount = AliveCombatants.Num();
     Health->OnCombatantDied.AddDynamic(this, &ASangramGameMode::HandleCombatantDied);
 
-    // Start the first playable round as soon as the player and at least one
-    // other living pawn have registered. This also covers bots spawned after BeginPlay.
     if (MatchState == ESangramMatchState::Waiting && AliveCombatants.Num() >= 2)
     {
         StartBattle();
