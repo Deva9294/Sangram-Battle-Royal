@@ -48,9 +48,12 @@ bool USangramWeaponComponent::Fire()
         if (AActor* HitActor = Hit.GetActor())
         {
             FPointDamageEvent DamageEvent(Damage, Hit, ViewRotation.Vector(), nullptr);
-            HitActor->TakeDamage(Damage, DamageEvent, Cast<APawn>(Owner) ? Cast<APawn>(Owner)->GetController() : nullptr, Owner);
+            APawn* InstigatorPawn = Cast<APawn>(Owner);
+            HitActor->TakeDamage(Damage, DamageEvent, InstigatorPawn ? InstigatorPawn->GetController() : nullptr, Owner);
         }
     }
+
+    OnAmmoChanged.Broadcast(AmmoInMagazine, ReserveAmmo);
     return true;
 }
 
@@ -62,4 +65,19 @@ void USangramWeaponComponent::Reload()
     const int32 Loaded = FMath::Min(Needed, ReserveAmmo);
     AmmoInMagazine += Loaded;
     ReserveAmmo -= Loaded;
+    OnAmmoChanged.Broadcast(AmmoInMagazine, ReserveAmmo);
+}
+
+int32 USangramWeaponComponent::AddReserveAmmo(int32 Amount)
+{
+    if (Amount <= 0) return 0;
+
+    const int32 PreviousAmmo = ReserveAmmo;
+    ReserveAmmo = FMath::Clamp(ReserveAmmo + Amount, 0, MaximumReserveAmmo);
+    const int32 Added = ReserveAmmo - PreviousAmmo;
+    if (Added > 0)
+    {
+        OnAmmoChanged.Broadcast(AmmoInMagazine, ReserveAmmo);
+    }
+    return Added;
 }
