@@ -29,6 +29,7 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 
 ## First gameplay foundation added
 - Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint.
+- Player character now owns health and weapon components; fire/reload are bound to keyboard and gamepad prototype inputs.
 - Prototype keyboard/gamepad input mappings for movement and camera look.
 - Native game mode selecting the SANGRAM character as its default pawn.
 - Reusable health component with damage, healing, health-change and death events.
@@ -42,6 +43,6 @@ This is still a greybox code foundation: the character has no soldier mesh, rig,
 ## Using the current gameplay scaffolding
 - Add an `ASangramSafeZone` actor to a test level. Set its initial/minimum radius and shrink duration in Details; call `StartShrinking` from the match-start flow. It applies configured damage once per second to pawns outside its 2D radius.
 - Assign `ASangramBotController` as the AI Controller Class on a bot pawn/character and set Auto Possess AI to Placed in World or Spawned. Add a Nav Mesh Bounds Volume covering the playable area and build navigation. The current bot only acquires the player pawn and follows it; it does not yet shoot, take cover, patrol or loot.
-- Add `USangramHealthComponent` and `USangramWeaponComponent` to the appropriate character Blueprint as components. Bind health delegates to HUD/death flow and call weapon Fire/Reload from input actions. The weapon is a prototype line trace, not a final ballistics/recoil system.
+- `ASangramCharacter` creates its health and weapon components automatically. Bind health delegates to HUD/death flow in the future UI layer. Keyboard/gamepad fire and reload are wired; touch buttons still need to call the same functions. The weapon is a prototype line trace, not a final ballistics/recoil system.
 
 These systems are scaffolding and require Unreal Editor compilation, level setup and gameplay QA before use in a packaged build.
