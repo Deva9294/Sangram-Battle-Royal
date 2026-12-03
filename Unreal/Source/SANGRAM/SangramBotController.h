@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "AIController.h"
+
+class APawn;
 #include "SangramBotController.generated.h"
 
 UCLASS()
