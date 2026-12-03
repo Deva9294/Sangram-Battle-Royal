@@ -17,7 +17,7 @@ This is a source/configuration foundation only. It is not yet validated in Unrea
 2. Add third-person character, Enhanced Input mobile controls, camera/ADS, weapon firing/reload and health.
 3. Import licensed rigged soldier and animation assets; verify skeleton retargeting and scale.
 4. Build a Central India-inspired village vertical slice with modular houses, roads, vegetation, terrain, sky and lighting.
-5. Add bot navigation/AI, loot, shrinking safe zone, match loop and result screen.
+5. Extend bot AI with cover, patrol, weapon use and squad behavior; add loot, parachute, shrinking safe-zone visuals, match loop and result screen.
 6. Profile on target Android hardware; tune texture streaming, LODs, draw calls, shadows, shader complexity, thermal load and memory.
 7. Package and install a debug APK; then proceed to signed release and online multiplayer.
 
@@ -33,5 +33,15 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 - Native game mode selecting the SANGRAM character as its default pawn.
 - Reusable health component with damage, healing, health-change and death events.
 - Basic hitscan weapon component with range/damage, fire-rate gate, magazine ammo and reload.
+- Shrinking safe-zone actor with configurable start/minimum radius and damage to pawns outside the circle.
+- Basic offline bot controller that detects the player pawn and chases to a preferred engagement distance using navigation.
 
-This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, map, bot AI or gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
+This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, map, bot combat/cover/patrol logic or final gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
+
+
+## Using the current gameplay scaffolding
+- Add an `ASangramSafeZone` actor to a test level. Set its initial/minimum radius and shrink duration in Details; call `StartShrinking` from the match-start flow. It applies configured damage once per second to pawns outside its 2D radius.
+- Assign `ASangramBotController` as the AI Controller Class on a bot pawn/character and set Auto Possess AI to Placed in World or Spawned. Add a Nav Mesh Bounds Volume covering the playable area and build navigation. The current bot only acquires the player pawn and follows it; it does not yet shoot, take cover, patrol or loot.
+- Add `USangramHealthComponent` and `USangramWeaponComponent` to the appropriate character Blueprint as components. Bind health delegates to HUD/death flow and call weapon Fire/Reload from input actions. The weapon is a prototype line trace, not a final ballistics/recoil system.
+
+These systems are scaffolding and require Unreal Editor compilation, level setup and gameplay QA before use in a packaged build.
