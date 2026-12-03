@@ -1,6 +1,7 @@
 #include "SangramCharacter.h"
 #include "Camera/CameraComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "SangramBotController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Components/CapsuleComponent.h"
 
@@ -9,6 +10,8 @@ ASangramCharacter::ASangramCharacter()
     PrimaryActorTick.bCanEverTick = false;
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
+    AIControllerClass = ASangramBotController::StaticClass();
+    AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
     GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -96.0f));
     GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 
