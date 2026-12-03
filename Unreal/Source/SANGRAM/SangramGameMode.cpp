@@ -50,6 +50,13 @@ void ASangramGameMode::RegisterCombatant(AActor* Combatant)
     AliveCombatants.Add(Combatant);
     AliveCombatantCount = AliveCombatants.Num();
     Health->OnCombatantDied.AddDynamic(this, &ASangramGameMode::HandleCombatantDied);
+
+    // Start the first playable round as soon as the player and at least one
+    // other living pawn have registered. This also covers bots spawned after BeginPlay.
+    if (MatchState == ESangramMatchState::Waiting && AliveCombatants.Num() >= 2)
+    {
+        StartBattle();
+    }
 }
 
 void ASangramGameMode::StartBattle()
