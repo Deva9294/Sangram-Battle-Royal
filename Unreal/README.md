@@ -21,7 +21,7 @@ The Unreal branch now contains gameplay source scaffolding plus a code-generated
 - Overlap pickups for health and reserve ammunition.
 - Safe-zone shrink and outside-zone damage.
 - Offline bot controller that chases and fires at the player when line of sight is clear.
-- Match lifecycle scaffold that tracks combatants and broadcasts a last-survivor result.
+- Match lifecycle scaffold that tracks combatants, automatically starts once two living pawns register, and broadcasts a last-survivor result.
 - ASangramVillageBlockout: a greybox Kesla Bazaar test layout built from Unreal Engine primitive cubes (ground, road, shop shells, hamlet edge, farm shed and combat cover). It is a collision-enabled layout placeholder, not final art.
 
 ## First editor test setup
