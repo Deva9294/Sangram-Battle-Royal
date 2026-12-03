@@ -28,7 +28,8 @@ Do not force 4K internal rendering on Android. Use device-adaptive resolution, s
 Use original or properly licensed assets only. No copied PUBG/Free Fire maps, characters, logos, sounds or UI. Track asset source and license in ASSET_SOURCES.md.
 
 ## First gameplay foundation added
-- Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint.
+- Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint; its inherited skeletal mesh is aligned for a standard rigged soldier mesh to be assigned in a Character Blueprint.
+- Original Central India-inspired map production specification covering Kesla Bazaar, farm/forest/quarry POIs, the first playable slice, PBR asset needs and Android performance gates (`CENTRAL_INDIA_MAP_PLAN.md`).
 - Player character owns health and weapon components; fire/reload are bound to keyboard/gamepad prototype inputs, with Blueprint-callable movement/look/fire/reload/jump/sprint wrappers exposed for a future touch HUD.
 - Prototype keyboard/gamepad input mappings for movement and camera look.
 - Native game mode selecting the SANGRAM character as its default pawn.
@@ -38,7 +39,7 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 - Basic offline bot controller that detects the player pawn and chases to a preferred engagement distance using navigation.
 - Match lifecycle scaffolding: discovers pawns with a SANGRAM health component, tracks alive combatants, exposes a StartBattle call, and broadcasts the last-survivor result when combatants are eliminated.
 
-This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, map, bot combat/cover/patrol logic or final gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
+This is still a code and production-planning foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, assembled map level, bot combat/cover/patrol logic or final gameplay assets yet. The map plan is a build specification, not a playable environment. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
 
 
 ## Using the current gameplay scaffolding
