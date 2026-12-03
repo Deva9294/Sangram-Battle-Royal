@@ -27,26 +27,24 @@ Do not force 4K internal rendering on Android. Use device-adaptive resolution, s
 ## Asset policy
 Use original or properly licensed assets only. No copied PUBG/Free Fire maps, characters, logos, sounds or UI. Track asset source and license in ASSET_SOURCES.md.
 
-## First gameplay foundation added
-- Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint; its inherited skeletal mesh is aligned for a standard rigged soldier mesh to be assigned in a Character Blueprint.
-- Original Central India-inspired map production specification covering Kesla Bazaar, farm/forest/quarry POIs, the first playable slice, PBR asset needs and Android performance gates (`CENTRAL_INDIA_MAP_PLAN.md`).
-- Player character owns health and weapon components; fire/reload are bound to keyboard/gamepad prototype inputs, with Blueprint-callable movement/look/fire/reload/jump/sprint wrappers exposed for a future touch HUD.
-- Prototype keyboard/gamepad input mappings for movement and camera look.
-- Native game mode selecting the SANGRAM character as its default pawn.
+## Gameplay foundation currently in source
+- Native third-person character with health and weapon components, walk/sprint/jump and camera controls.
+- Character input wrappers for mobile joystick, look, fire, reload, jump, sprint, crouch and aim.
+- Keyboard/gamepad prototype mappings for movement, camera, jump, sprint, crouch, aim, fire and reload.
+- Basic hitscan weapon with range/damage, fire-rate gate, magazine ammo and reload.
 - Reusable health component with damage, healing, health-change and death events.
-- Basic hitscan weapon component with range/damage, fire-rate gate, magazine ammo and reload.
 - Shrinking safe-zone actor with configurable start/minimum radius and damage to pawns outside the circle.
-- Basic offline bot controller that detects the player pawn and chases to a preferred engagement distance using navigation.
-- Match lifecycle scaffolding: discovers pawns with a SANGRAM health component, tracks alive combatants, exposes a StartBattle call, and broadcasts the last-survivor result when combatants are eliminated.
+- Offline bot controller that chases and fires at the player when it has line of sight.
+- Match lifecycle scaffold that tracks living pawns with the SANGRAM health component and broadcasts the last-survivor result.
 
-This is still a code and production-planning foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, assembled map level, bot combat/cover/patrol logic or final gameplay assets yet. The map plan is a build specification, not a playable environment. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
+## Still required before a playable APK
+- Compile and validate the C++ project in Unreal Editor 5.6.
+- Import a licensed rigged soldier, Animation Blueprint, weapon mesh and animation set.
+- Create the Central India village level and assign collision, materials, lighting and navigation.
+- Build the UMG mobile HUD and wire it to the exposed mobile character functions. The native functions exist; the actual touch HUD asset does not.
+- Add weapon sight alignment, recoil/spread, loot, parachute, zone visuals, bot cover/patrol, lobby/result UI and spectator flow.
+- Profile and package Android ARM64, then install and test on a real device.
 
+See [MOBILE_CONTROLS_AND_ANDROID_BUILD.md](MOBILE_CONTROLS_AND_ANDROID_BUILD.md) for the exact touch-HUD wiring and Android packaging checklist. See [CENTRAL_INDIA_MAP_PLAN.md](CENTRAL_INDIA_MAP_PLAN.md) for the first map production specification and [FREE_ASSET_PIPELINE.md](FREE_ASSET_PIPELINE.md) for the free/licensed asset workflow.
 
-## Using the current gameplay scaffolding
-- Add an `ASangramSafeZone` actor to a test level. Set its initial/minimum radius and shrink duration in Details; call `StartShrinking` from the match-start flow. It applies configured damage once per second to pawns outside its 2D radius.
-- Assign `ASangramBotController` as the AI Controller Class on a bot pawn/character and set Auto Possess AI to Placed in World or Spawned. Add a Nav Mesh Bounds Volume covering the playable area and build navigation. The current bot can pursue and shoot the player when it has line of sight. It still does not take cover, patrol, loot, coordinate squads or use weapon animations.
-- `ASangramCharacter` creates its health and weapon components automatically. Bind health delegates to HUD/death flow in the future UI layer. Keyboard/gamepad fire and reload are wired; touch buttons still need to call the same functions. The weapon is a prototype line trace, not a final ballistics/recoil system.
-
-For the match loop, call `StartBattle` from the lobby/countdown flow after at least two pawns with `USangramHealthComponent` have spawned. Listen to `OnMatchFinished` for the winner and final alive count. Pawns without the health component are intentionally not counted. The current implementation does not yet include lobby countdown, teams, reconnect handling, spectator mode, or match-result UI.
-
-These systems are scaffolding and require Unreal Editor compilation, level setup and gameplay QA before use in a packaged build.
+These systems remain uncompiled and untested in Unreal Editor. No Unreal APK is available until the project compiles, the missing assets/UI/level are assembled, and Android packaging plus device QA pass.
