@@ -97,3 +97,19 @@ void ASangramCharacter::ReloadWeapon()
 {
     if (WeaponComponent) WeaponComponent->Reload();
 }
+
+void ASangramCharacter::MobileMoveForward(float Value) { MoveForward(Value); }
+void ASangramCharacter::MobileMoveRight(float Value) { MoveRight(Value); }
+void ASangramCharacter::MobileLook(FVector2D Delta)
+{
+    AddControllerYawInput(Delta.X);
+    AddControllerPitchInput(Delta.Y);
+}
+void ASangramCharacter::MobileFire() { FireWeapon(); }
+void ASangramCharacter::MobileReload() { ReloadWeapon(); }
+void ASangramCharacter::MobileJump() { Jump(); }
+void ASangramCharacter::MobileSprint(bool bPressed)
+{
+    if (bPressed) StartSprint();
+    else StopSprint();
+}
