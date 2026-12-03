@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "SangramHealthComponent.h"
+#include "SangramWeaponComponent.h"
 #include "SangramCharacter.generated.h"
 
 class USpringArmComponent;
@@ -25,6 +27,14 @@ protected:
     void LookCamera(float Value);
     void StartSprint();
     void StopSprint();
+    void FireWeapon();
+    void ReloadWeapon();
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gameplay")
+    TObjectPtr<USangramHealthComponent> HealthComponent;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Gameplay")
+    TObjectPtr<USangramWeaponComponent> WeaponComponent;
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
     TObjectPtr<USpringArmComponent> CameraBoom;
