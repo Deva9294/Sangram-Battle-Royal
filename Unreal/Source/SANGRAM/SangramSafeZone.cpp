@@ -35,7 +35,6 @@ void ASangramSafeZone::Tick(float DeltaSeconds)
     DamageAccumulator += DeltaSeconds;
     if (DamageAccumulator >= 1.0f)
     {
-        const float DamageStep = DamageAccumulator;
         DamageAccumulator = 0.0f;
         ApplyOutsideDamage();
     }
@@ -43,7 +42,7 @@ void ASangramSafeZone::Tick(float DeltaSeconds)
 
 void ASangramSafeZone::ApplyOutsideDamage()
 {
-    if (!GetWorld()) return;
+    if (!GetWorld() || DamagePerSecondOutside <= 0.0f) return;
 
     TArray<AActor*> Pawns;
     UGameplayStatics::GetAllActorsOfClass(GetWorld(), APawn::StaticClass(), Pawns);
