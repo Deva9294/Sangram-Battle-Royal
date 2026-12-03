@@ -1,0 +1,1 @@
+{"FileVersion":3,"EngineAssociation":"5.6","Category":"Games","Description":"SANGRAM India Battle Royale Unreal Engine 5 foundation","Modules":[{"Name":"SANGRAM","Type":"Runtime","LoadingPhase":"Default"}],"TargetPlatforms":["Android","Windows"],"Plugins":[{"Name":"EnhancedInput","Enabled":true},{"Name":"Niagara","Enabled":true}]}
