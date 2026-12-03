@@ -1,0 +1,28 @@
+# SANGRAM — Unreal Engine 5 foundation
+
+This folder starts a separate Unreal Engine 5 project. The existing Godot Android prototype is retained; it is not represented as a 4K Unreal build.
+
+## Project target
+- Engine family: Unreal Engine 5 (project association 5.6)
+- First playable slice: Central India-inspired village map, third-person soldier, one weapon, touch HUD, offline bots.
+- Visual target: realistic materials, high-quality character/weapon assets, animation, lighting and atmosphere. 4K is the art-quality target; Android must use device-scaled rendering rather than forcing native 4K on phones.
+- Mobile target: Android ARM64, balanced mobile rendering profile. Desktop preview can use higher-quality assets and lighting.
+- Branding: DevaCore Studio / SANGRAM.
+
+## Current status
+This is a source/configuration foundation only. It is not yet validated in Unreal Editor, has no final soldier/weapon/map assets, and no Unreal Android APK has been built. Unreal Engine 5.6 plus Android toolchain is required to compile, cook and package.
+
+## Milestones
+1. Open SANGRAM.uproject in Unreal Engine 5.6 and generate project files.
+2. Add third-person character, Enhanced Input mobile controls, camera/ADS, weapon firing/reload and health.
+3. Import licensed rigged soldier and animation assets; verify skeleton retargeting and scale.
+4. Build a Central India-inspired village vertical slice with modular houses, roads, vegetation, terrain, sky and lighting.
+5. Add bot navigation/AI, loot, shrinking safe zone, match loop and result screen.
+6. Profile on target Android hardware; tune texture streaming, LODs, draw calls, shadows, shader complexity, thermal load and memory.
+7. Package and install a debug APK; then proceed to signed release and online multiplayer.
+
+## Android performance policy
+Do not force 4K internal rendering on Android. Use device-adaptive resolution, scalable shadows, LODs, texture streaming and quality tiers. Preserve high-resolution source textures and detailed models while rendering at a resolution the phone can sustain.
+
+## Asset policy
+Use original or properly licensed assets only. No copied PUBG/Free Fire maps, characters, logos, sounds or UI. Track asset source and license in ASSET_SOURCES.md.
