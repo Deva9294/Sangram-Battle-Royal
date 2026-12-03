@@ -10,6 +10,11 @@ ASangramCharacter::ASangramCharacter()
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
 
+    // Standard Unreal skeletal-character alignment. Assign the rigged soldier mesh
+    // and Animation Blueprint to CharacterMesh0 in the character Blueprint.
+    GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -96.0f));
+    GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
+
     HealthComponent = CreateDefaultSubobject<USangramHealthComponent>(TEXT("HealthComponent"));
     WeaponComponent = CreateDefaultSubobject<USangramWeaponComponent>(TEXT("WeaponComponent"));
     bUseControllerRotationPitch = false;
