@@ -34,6 +34,7 @@ void USangramHealthComponent::ApplyDamage(float DamageAmount)
     {
         bIsDead = true;
         OnDied.Broadcast();
+        OnCombatantDied.Broadcast(GetOwner());
     }
 }
 
