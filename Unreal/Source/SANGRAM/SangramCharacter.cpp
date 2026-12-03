@@ -9,9 +9,6 @@ ASangramCharacter::ASangramCharacter()
     PrimaryActorTick.bCanEverTick = false;
 
     GetCapsuleComponent()->InitCapsuleSize(42.0f, 96.0f);
-
-    // Standard Unreal skeletal-character alignment. Assign the rigged soldier mesh
-    // and Animation Blueprint to CharacterMesh0 in the character Blueprint.
     GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -96.0f));
     GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 
@@ -27,10 +24,11 @@ ASangramCharacter::ASangramCharacter()
     GetCharacterMovement()->AirControl = 0.25f;
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
     GetCharacterMovement()->BrakingDecelerationWalking = 1800.0f;
+    GetCharacterMovement()->GetNavAgentPropertiesRef().bCanCrouch = true;
 
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
-    CameraBoom->TargetArmLength = 340.0f;
+    CameraBoom->TargetArmLength = DefaultCameraDistance;
     CameraBoom->SocketOffset = FVector(0.0f, 55.0f, 65.0f);
     CameraBoom->bUsePawnControlRotation = true;
     CameraBoom->bEnableCameraLag = true;
@@ -39,6 +37,7 @@ ASangramCharacter::ASangramCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->bUsePawnControlRotation = false;
+    FollowCamera->FieldOfView = DefaultFieldOfView;
 }
 
 void ASangramCharacter::BeginPlay()
@@ -60,6 +59,10 @@ void ASangramCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
     PlayerInputComponent->BindAction(TEXT("Jump"), IE_Released, this, &ACharacter::StopJumping);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Pressed, this, &ASangramCharacter::StartSprint);
     PlayerInputComponent->BindAction(TEXT("Sprint"), IE_Released, this, &ASangramCharacter::StopSprint);
+    PlayerInputComponent->BindAction(TEXT("Crouch"), IE_Pressed, this, &ASangramCharacter::StartCrouch);
+    PlayerInputComponent->BindAction(TEXT("Crouch"), IE_Released, this, &ASangramCharacter::StopCrouch);
+    PlayerInputComponent->BindAction(TEXT("Aim"), IE_Pressed, this, &ASangramCharacter::StartAim);
+    PlayerInputComponent->BindAction(TEXT("Aim"), IE_Released, this, &ASangramCharacter::StopAim);
     PlayerInputComponent->BindAction(TEXT("Fire"), IE_Pressed, this, &ASangramCharacter::FireWeapon);
     PlayerInputComponent->BindAction(TEXT("Reload"), IE_Pressed, this, &ASangramCharacter::ReloadWeapon);
 }
@@ -85,12 +88,39 @@ void ASangramCharacter::LookCamera(float Value) { AddControllerPitchInput(Value)
 
 void ASangramCharacter::StartSprint()
 {
+    if (bIsAiming) StopAim();
     GetCharacterMovement()->MaxWalkSpeed = SprintSpeed;
 }
 
 void ASangramCharacter::StopSprint()
 {
     GetCharacterMovement()->MaxWalkSpeed = WalkSpeed;
+}
+
+void ASangramCharacter::StartCrouch()
+{
+    Crouch();
+}
+
+void ASangramCharacter::StopCrouch()
+{
+    UnCrouch();
+}
+
+void ASangramCharacter::StartAim()
+{
+    if (!FollowCamera || !CameraBoom) return;
+    bIsAiming = true;
+    CameraBoom->TargetArmLength = AimCameraDistance;
+    FollowCamera->SetFieldOfView(AimFieldOfView);
+}
+
+void ASangramCharacter::StopAim()
+{
+    if (!FollowCamera || !CameraBoom) return;
+    bIsAiming = false;
+    CameraBoom->TargetArmLength = DefaultCameraDistance;
+    FollowCamera->SetFieldOfView(DefaultFieldOfView);
 }
 
 void ASangramCharacter::FireWeapon()
@@ -117,4 +147,14 @@ void ASangramCharacter::MobileSprint(bool bPressed)
 {
     if (bPressed) StartSprint();
     else StopSprint();
+}
+void ASangramCharacter::MobileCrouch(bool bPressed)
+{
+    if (bPressed) StartCrouch();
+    else StopCrouch();
+}
+void ASangramCharacter::MobileAim(bool bPressed)
+{
+    if (bPressed) StartAim();
+    else StopAim();
 }
