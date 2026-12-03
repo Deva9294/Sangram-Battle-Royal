@@ -31,5 +31,7 @@ Use original or properly licensed assets only. No copied PUBG/Free Fire maps, ch
 - Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint.
 - Prototype keyboard/gamepad input mappings for movement and camera look.
 - Native game mode selecting the SANGRAM character as its default pawn.
+- Reusable health component with damage, healing, health-change and death events.
+- Basic hitscan weapon component with range/damage, fire-rate gate, magazine ammo and reload.
 
-This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon, aiming/recoil, mobile touch HUD, map, bot AI or gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
+This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon mesh/animations, aiming/recoil/spread, mobile touch HUD, map, bot AI or gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
