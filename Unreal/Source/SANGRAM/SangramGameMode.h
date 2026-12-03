@@ -24,6 +24,12 @@ public:
 
     virtual void BeginPlay() override;
 
+    UPROPERTY(EditDefaultsOnly, Category="Bots", meta=(ClampMin="0", ClampMax="32"))
+    int32 PracticeBotCount = 6;
+
+    UPROPERTY(EditDefaultsOnly, Category="Bots", meta=(ClampMin="100.0"))
+    float PracticeBotSpawnRadius = 520.0f;
+
     UPROPERTY(BlueprintReadOnly, Category="Match")
     ESangramMatchState MatchState = ESangramMatchState::Waiting;
 
