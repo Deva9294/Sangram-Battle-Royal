@@ -1,50 +1,51 @@
 # SANGRAM — Unreal Engine 5 foundation
 
-This folder starts a separate Unreal Engine 5 project. The existing Godot Android prototype is retained; it is not represented as a 4K Unreal build.
+This folder starts a separate Unreal Engine 5 project. The existing Godot Android prototype is retained; it is not represented as a finished Unreal build.
 
 ## Project target
-- Engine family: Unreal Engine 5 (project association 5.6)
-- First playable slice: Central India-inspired village map, third-person soldier, one weapon, touch HUD, offline bots.
-- Visual target: realistic materials, high-quality character/weapon assets, animation, lighting and atmosphere. 4K is the art-quality target; Android must use device-scaled rendering rather than forcing native 4K on phones.
-- Mobile target: Android ARM64, balanced mobile rendering profile. Desktop preview can use higher-quality assets and lighting.
+- Engine: Unreal Engine 5.6
+- First playable slice: original Central India-inspired village, third-person soldier, one weapon, touch HUD and offline bots.
+- Art direction: realistic source art and materials; Android uses device-scaled rendering, not forced native 4K.
+- Mobile target: Android ARM64 with scalable quality tiers.
 - Branding: DevaCore Studio / SANGRAM.
 
 ## Current status
-This is a source/configuration foundation only. It is not yet validated in Unreal Editor, has no final soldier/weapon/map assets, and no Unreal Android APK has been built. Unreal Engine 5.6 plus Android toolchain is required to compile, cook and package.
+The Unreal branch now contains gameplay source scaffolding plus a code-generated Kesla Bazaar greybox actor and health/ammo pickup actors. This is still not a finished realistic 3D game: there is no imported soldier mesh, animation blueprint, production environment art, assembled .umap, UMG touch HUD, validated Unreal compile or Unreal Android APK. Unreal Engine 5.6 and its Android toolchain are required for those build/test steps.
 
-## Milestones
-1. Open SANGRAM.uproject in Unreal Engine 5.6 and generate project files.
-2. Add third-person character, Enhanced Input mobile controls, camera/ADS, weapon firing/reload and health.
-3. Import licensed rigged soldier and animation assets; verify skeleton retargeting and scale.
-4. Build a Central India-inspired village vertical slice with modular houses, roads, vegetation, terrain, sky and lighting.
-5. Extend bot AI with cover, patrol, weapon use and squad behavior; add loot, parachute, shrinking safe-zone visuals, match loop and result screen.
-6. Profile on target Android hardware; tune texture streaming, LODs, draw calls, shadows, shader complexity, thermal load and memory.
-7. Package and install a debug APK; then proceed to signed release and online multiplayer.
+## Gameplay source currently added
+- Third-person character movement, jump, sprint, crouch, shoulder-camera aim, health and weapon components.
+- Blueprint-callable mobile controls for joystick movement, camera look, fire, reload, jump, sprint, crouch and aim.
+- Keyboard/gamepad prototype input mappings.
+- Hitscan weapon with range, damage, fire-rate gate, magazine and reserve ammo; ammo-change event; reload and ammo pickup support.
+- Health component with damage/healing and health/death events.
+- Overlap pickups for health and reserve ammunition.
+- Safe-zone shrink and outside-zone damage.
+- Offline bot controller that chases and fires at the player when line of sight is clear.
+- Match lifecycle scaffold that tracks combatants and broadcasts a last-survivor result.
+- ASangramVillageBlockout: a greybox Kesla Bazaar test layout built from Unreal Engine primitive cubes (ground, road, shop shells, hamlet edge, farm shed and combat cover). It is a collision-enabled layout placeholder, not final art.
 
-## Android performance policy
-Do not force 4K internal rendering on Android. Use device-adaptive resolution, scalable shadows, LODs, texture streaming and quality tiers. Preserve high-resolution source textures and detailed models while rendering at a resolution the phone can sustain.
+## First editor test setup
+1. Open Unreal/SANGRAM.uproject in Unreal Engine 5.6 and compile the C++ project.
+2. Create a new empty level. Drag ASangramVillageBlockout into the level from the Place Actors panel (search “Sangram Village Blockout”) and set its transform to the origin.
+3. Add a PlayerStart near the bazaar road.
+4. Add a Nav Mesh Bounds Volume over the ground and all intended bot routes; press P to confirm green navigation coverage and build navigation.
+5. Add one or more bot character instances; set AI Controller Class to ASangramBotController and Auto Possess AI to Placed in World or Spawned.
+6. Add ASangramSafeZone and place health/ammo ASangramLootPickup actors. Set LootType to Health or Ammo and configure Amount in Details.
+7. Set GameMode to ASangramGameMode, run Play-in-Editor, and test movement, firing, ammo, pickups, bot damage and zone damage.
 
-## Asset policy
-Use original or properly licensed assets only. No copied PUBG/Free Fire maps, characters, logos, sounds or UI. Track asset source and license in ASSET_SOURCES.md.
+The blockout actor is deliberately a fast greybox so gameplay layout can be tested before final environment assets arrive. Replace the primitive shells with licensed PBR buildings, roads, props and vegetation before calling the map visually complete.
 
-## Gameplay foundation currently in source
-- Native third-person character with health and weapon components, walk/sprint/jump and camera controls.
-- Character input wrappers for mobile joystick, look, fire, reload, jump, sprint, crouch and aim.
-- Keyboard/gamepad prototype mappings for movement, camera, jump, sprint, crouch, aim, fire and reload.
-- Basic hitscan weapon with range/damage, fire-rate gate, magazine ammo and reload.
-- Reusable health component with damage, healing, health-change and death events.
-- Shrinking safe-zone actor with configurable start/minimum radius and damage to pawns outside the circle.
-- Offline bot controller that chases and fires at the player when it has line of sight.
-- Match lifecycle scaffold that tracks living pawns with the SANGRAM health component and broadcasts the last-survivor result.
+## Remaining delivery gates
+- Compile and run the project in Unreal Editor 5.6; fix any compile/runtime issues.
+- Import a properly licensed rigged soldier, weapon mesh and matching animation set; create the Animation Blueprint.
+- Replace the greybox with a real Central India-inspired village level and lighting.
+- Create and wire the UMG touch HUD to the mobile-callable character methods.
+- Add weapon sight alignment, recoil/spread, loot UI, parachute, zone visuals, bot cover/patrol, lobby, result and spectator flow.
+- Profile, cook/package Android ARM64, install and test on a physical device.
 
-## Still required before a playable APK
-- Compile and validate the C++ project in Unreal Editor 5.6.
-- Import a licensed rigged soldier, Animation Blueprint, weapon mesh and animation set.
-- Create the Central India village level and assign collision, materials, lighting and navigation.
-- Build the UMG mobile HUD and wire it to the exposed mobile character functions. The native functions exist; the actual touch HUD asset does not.
-- Add weapon sight alignment, recoil/spread, loot, parachute, zone visuals, bot cover/patrol, lobby/result UI and spectator flow.
-- Profile and package Android ARM64, then install and test on a real device.
+## Asset and performance policy
+Use original or properly licensed assets only; never copy PUBG/Free Fire characters, maps, logos, UI or audio. Track source and licence in ASSET_SOURCES.md. Keep high-resolution source art but use Android LODs, texture streaming, conservative foliage, limited dynamic shadows and device-scaled resolution.
 
-See [MOBILE_CONTROLS_AND_ANDROID_BUILD.md](MOBILE_CONTROLS_AND_ANDROID_BUILD.md) for the exact touch-HUD wiring and Android packaging checklist. See [CENTRAL_INDIA_MAP_PLAN.md](CENTRAL_INDIA_MAP_PLAN.md) for the first map production specification and [FREE_ASSET_PIPELINE.md](FREE_ASSET_PIPELINE.md) for the free/licensed asset workflow.
+See MOBILE_CONTROLS_AND_ANDROID_BUILD.md, CENTRAL_INDIA_MAP_PLAN.md and FREE_ASSET_PIPELINE.md.
 
-These systems remain uncompiled and untested in Unreal Editor. No Unreal APK is available until the project compiles, the missing assets/UI/level are assembled, and Android packaging plus device QA pass.
+No Unreal APK is available until Unreal compilation, level/assets/UI setup, Android packaging and real-device QA have actually passed.
