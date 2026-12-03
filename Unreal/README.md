@@ -26,3 +26,10 @@ Do not force 4K internal rendering on Android. Use device-adaptive resolution, s
 
 ## Asset policy
 Use original or properly licensed assets only. No copied PUBG/Free Fire maps, characters, logos, sounds or UI. Track asset source and license in ASSET_SOURCES.md.
+
+## First gameplay foundation added
+- Native third-person character class with capsule movement, spring-arm follow camera, camera lag, jump, walk and sprint.
+- Prototype keyboard/gamepad input mappings for movement and camera look.
+- Native game mode selecting the SANGRAM character as its default pawn.
+
+This is still a greybox code foundation: the character has no soldier mesh, rig, animation blueprint, weapon, aiming/recoil, mobile touch HUD, map, bot AI or gameplay assets yet. Keyboard/gamepad bindings are not a substitute for Android touch controls. These classes must be compiled and tested in Unreal Editor before being considered validated.
