@@ -149,7 +149,7 @@ func _tree(pos: Vector3):
 func _spawn_player():
     player = CharacterBody3D.new()
     player.set_script(PlayerScript)
-    player.position = Vector3(0, 1.2, 0)
+    player.position = Vector3(0, 62.0, 0) # Initial airborne deployment for guided parachute landing.
     add_child(player)
 
 func _spawn_bots():
