@@ -150,6 +150,21 @@ func _build_malwa_landmarks() -> void:
     for bay in range(3):
         _box(Vector3(67.5 + float(bay) * 4.5, 1.25, -70.7), Vector3(0.16, 2.5, 0.16), Color(0.38, 0.29, 0.2), false)
 
+    # Traditional village well with raised stone rim and wooden crossbar.
+    _box(Vector3(-10.0, 0.22, 78.0), Vector3(4.2, 0.44, 4.2), Color(0.43, 0.39, 0.31), true)
+    _box(Vector3(-10.0, 0.58, 78.0), Vector3(3.4, 0.28, 3.4), Color(0.62, 0.54, 0.39), false)
+    _box(Vector3(-10.0, 1.65, 76.0), Vector3(0.22, 2.8, 0.22), Color(0.27, 0.18, 0.11), true)
+    _box(Vector3(-10.0, 1.65, 80.0), Vector3(0.22, 2.8, 0.22), Color(0.27, 0.18, 0.11), true)
+    _box(Vector3(-10.0, 3.05, 78.0), Vector3(0.24, 0.24, 4.4), Color(0.24, 0.16, 0.1), false)
+
+    # Static four-blade farm windmill silhouette as a distant navigation landmark.
+    _box(Vector3(4.0, 5.0, -84.0), Vector3(0.48, 10.0, 0.48), Color(0.48, 0.45, 0.36), true)
+    _box(Vector3(4.0, 9.6, -84.0), Vector3(0.55, 0.55, 0.55), Color(0.28, 0.27, 0.23), false)
+    _box(Vector3(4.0, 9.6, -80.7), Vector3(0.22, 6.2, 0.18), Color(0.73, 0.69, 0.58), false)
+    _box(Vector3(4.0, 9.6, -87.3), Vector3(0.22, 6.2, 0.18), Color(0.73, 0.69, 0.58), false)
+    _box(Vector3(0.7, 9.6, -84.0), Vector3(6.2, 0.22, 0.18), Color(0.73, 0.69, 0.58), false)
+    _box(Vector3(7.3, 9.6, -84.0), Vector3(6.2, 0.22, 0.18), Color(0.73, 0.69, 0.58), false)
+
 func _box(pos: Vector3, size: Vector3, color: Color, solid: bool):
     var root = StaticBody3D.new() if solid else Node3D.new()
     root.position = pos
