@@ -100,7 +100,14 @@ func _ready() -> void:
 func _build_player_visual() -> void:
     visual_root = Node3D.new()
     add_child(visual_root)
-    var model_path := "res://assets/characters/ReconScout.glb"
+    var selected_operator := int(get_tree().root.get_meta("sangram_selected_operator", 0))
+    var operator_models := [
+        "res://assets/characters/Rifleman.glb",
+        "res://assets/characters/ReconScout.glb",
+        "res://assets/characters/ArmySniper.glb"
+    ]
+    selected_operator = clampi(selected_operator, 0, operator_models.size() - 1)
+    var model_path: String = operator_models[selected_operator]
     if ResourceLoader.exists(model_path):
         var model_scene := load(model_path) as PackedScene
         if model_scene:
