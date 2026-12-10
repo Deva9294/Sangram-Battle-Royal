@@ -6,6 +6,7 @@ Godot 4.3 Android migration track. Original Unity project and main branch remain
 - New deployment lobby with three selectable fictional operators and a 3D hangar preview
 - Operator preview has basic gear/rifle silhouette and subtle idle motion
 - Deploy button opens the offline Malwa Frontier battlefield
+- Airborne match insertion with a visible parachute canopy, steering during descent and a landing transition before ground combat
 - Madhya Pradesh-inspired rural environment: village clusters, fields, lanes, stream crossing and tree belts
 - Third-person player controller with walk/sprint/crouch/prone, jump, camera look, ADS/FOV transitions, hitscan rifle fire, recoil and reload
 - Rigged, animated soldier models (Rifleman, Recon Scout, Army Sniper and Combat Medic) with Idle/Walk/Run/Death animations; procedural fallback if assets are not present
@@ -25,7 +26,7 @@ Godot 4.3 Android migration track. Original Unity project and main branch remain
 - Android CI now includes the `sangram-next-update` branch so this branch can run the same import, lobby, battle-scene smoke tests and APK export.
 
 ## Important production gaps
-This is an early offline gameplay prototype, not a finished photorealistic commercial game. Soldier visuals and much of the environment are still procedural meshes. Production work remains: rigged character animations, high-quality PBR assets, detailed terrain, proper weapon animations/audio, parachute, vehicles, navigation-mesh AI, performance profiling and real-device QA. Online multiplayer and anti-cheat are not implemented.
+This is an early offline gameplay prototype, not a finished photorealistic commercial game. Soldier visuals and much of the environment are still procedural meshes. Production work remains: high-quality PBR assets, detailed terrain, proper weapon animations/audio, vehicles, navigation-mesh AI, performance profiling and real-device QA. The current parachute is a procedural gameplay prototype, not a cinematic skydiving sequence. Online multiplayer and anti-cheat are not implemented.
 
 The requested separate large-world data package (PCK/OBB-style delivery) is not wired yet. A Godot PCK sidecar needs an in-game download/load path; a legacy Android OBB file is not automatically consumed by this build.
 
