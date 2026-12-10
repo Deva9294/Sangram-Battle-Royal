@@ -97,6 +97,8 @@ func _build_world():
         if Vector2(x, z).length() < 12 or absf(x - 63.0) < 9: continue
         _tree(Vector3(x, 0, z))
 
+    _build_malwa_landmarks()
+
     safe_ring = MeshInstance3D.new()
     var ring = TorusMesh.new()
     ring.inner_radius = 94.5
@@ -112,6 +114,41 @@ func _build_world():
     ring_mat.emission = Color(0.04, 0.42, 0.7)
     safe_ring.material_override = ring_mat
     add_child(safe_ring)
+
+
+func _build_malwa_landmarks() -> void:
+    # Malwa-inspired village landmarks: low-cost geometry for mobile rendering.
+    # North-west temple complex with a stepped shikhara.
+    _box(Vector3(-73.0, 0.18, -72.0), Vector3(18.0, 0.36, 16.0), Color(0.55, 0.43, 0.31), true)
+    _box(Vector3(-73.0, 1.65, -72.0), Vector3(8.0, 3.0, 7.0), Color(0.72, 0.57, 0.39), true)
+    _box(Vector3(-73.0, 0.95, -68.35), Vector3(1.65, 1.9, 0.18), Color(0.16, 0.12, 0.09), false)
+    for level in range(5):
+        var width := 6.8 - float(level) * 1.05
+        var height := 0.72
+        _box(Vector3(-73.0, 3.35 + float(level) * 0.67, -72.0), Vector3(width, height, width), Color(0.61, 0.43, 0.29), false)
+    _box(Vector3(-73.0, 7.0, -72.0), Vector3(1.25, 1.0, 1.25), Color(0.43, 0.28, 0.19), false)
+
+    # Elevated village water tank and four support legs.
+    for x_side in [-1.0, 1.0]:
+        for z_side in [-1.0, 1.0]:
+            _box(Vector3(76.0 + x_side * 3.0, 4.0, 62.0 + z_side * 3.0), Vector3(0.65, 8.0, 0.65), Color(0.49, 0.52, 0.48), true)
+    _box(Vector3(76.0, 8.25, 62.0), Vector3(8.0, 1.0, 8.0), Color(0.36, 0.47, 0.53), true)
+    _box(Vector3(76.0, 9.35, 62.0), Vector3(7.2, 1.4, 7.2), Color(0.48, 0.58, 0.62), true)
+    _box(Vector3(76.0, 10.2, 62.0), Vector3(2.0, 0.4, 2.0), Color(0.38, 0.47, 0.5), false)
+
+    # Rural bus shelter beside the southern dirt road.
+    _box(Vector3(-78.0, 1.25, 72.0), Vector3(10.0, 0.25, 4.0), Color(0.56, 0.48, 0.36), true)
+    for x_side in [-1.0, 1.0]:
+        _box(Vector3(-78.0 + x_side * 4.4, 1.8, 72.0), Vector3(0.28, 3.6, 0.28), Color(0.36, 0.34, 0.28), true)
+    _box(Vector3(-78.0, 3.65, 72.0), Vector3(10.0, 0.35, 4.5), Color(0.42, 0.22, 0.15), true)
+    _box(Vector3(-78.0, 2.55, 69.95), Vector3(6.5, 0.7, 0.12), Color(0.12, 0.25, 0.3), false)
+
+    # Small grain store / mandi shed with a distinct roofline.
+    _box(Vector3(72.0, 1.8, -76.0), Vector3(13.0, 3.6, 10.0), Color(0.65, 0.54, 0.39), true)
+    _box(Vector3(72.0, 3.85, -76.0), Vector3(14.0, 0.35, 11.0), Color(0.32, 0.25, 0.19), false)
+    _box(Vector3(72.0, 1.2, -70.85), Vector3(3.0, 2.4, 0.18), Color(0.18, 0.14, 0.1), false)
+    for bay in range(3):
+        _box(Vector3(67.5 + float(bay) * 4.5, 1.25, -70.7), Vector3(0.16, 2.5, 0.16), Color(0.38, 0.29, 0.2), false)
 
 func _box(pos: Vector3, size: Vector3, color: Color, solid: bool):
     var root = StaticBody3D.new() if solid else Node3D.new()
