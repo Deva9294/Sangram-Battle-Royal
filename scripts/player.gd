@@ -51,6 +51,8 @@ var recoil_pitch := 0.0
 var recoil_yaw := 0.0
 var killer_target: Node3D = null
 var spectator_active := false
+var parachuting := false
+var parachute_root: Node3D
 
 func _ready() -> void:
     add_to_group("player")
@@ -63,6 +65,9 @@ func _ready() -> void:
     player_visual.visible = false
     add_child(player_visual)
     _build_player_visual()
+    parachuting = global_position.y > 8.0
+    if parachuting:
+        _build_parachute_visual()
 
     player_collision = CollisionShape3D.new()
     var shape := CapsuleShape3D.new()
@@ -143,6 +148,60 @@ func _collect_character_bounds(node: Node, parent_transform: Transform3D, result
                 result[1] = true
     for child in node.get_children():
         _collect_character_bounds(child, node_transform, result)
+
+func _build_parachute_visual() -> void:
+    parachute_root = Node3D.new()
+    parachute_root.name = "ParachuteRig"
+    add_child(parachute_root)
+
+    var canopy := MeshInstance3D.new()
+    var canopy_mesh := SphereMesh.new()
+    canopy_mesh.radius = 1.0
+    canopy_mesh.height = 1.25
+    canopy_mesh.radial_segments = 32
+    canopy_mesh.rings = 16
+    canopy.mesh = canopy_mesh
+    canopy.position = Vector3(0.0, 4.15, 0.0)
+    canopy.scale = Vector3(2.8, 0.72, 2.1)
+    var canopy_material := StandardMaterial3D.new()
+    canopy_material.albedo_color = Color(0.78, 0.29, 0.075)
+    canopy_material.roughness = 0.72
+    canopy_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+    canopy_material.emission_enabled = true
+    canopy_material.emission = Color(0.16, 0.035, 0.008)
+    canopy.material_override = canopy_material
+    parachute_root.add_child(canopy)
+
+    var canopy_points := [
+        Vector3(-2.1, 4.0, -1.35),
+        Vector3(2.1, 4.0, -1.35),
+        Vector3(-2.1, 4.0, 1.35),
+        Vector3(2.1, 4.0, 1.35)
+    ]
+    var harness_points := [
+        Vector3(-0.28, 1.45, -0.12),
+        Vector3(0.28, 1.45, -0.12),
+        Vector3(-0.28, 1.45, 0.12),
+        Vector3(0.28, 1.45, 0.12)
+    ]
+    for i in range(canopy_points.size()):
+        _add_parachute_line(canopy_points[i], harness_points[i])
+
+func _add_parachute_line(from_point: Vector3, to_point: Vector3) -> void:
+    var line := MeshInstance3D.new()
+    var cable := CylinderMesh.new()
+    var length := from_point.distance_to(to_point)
+    cable.top_radius = 0.018
+    cable.bottom_radius = 0.018
+    cable.height = length
+    line.mesh = cable
+    line.position = (from_point + to_point) * 0.5
+    line.quaternion = Quaternion(Vector3.UP, (to_point - from_point).normalized())
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.82, 0.79, 0.68)
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    line.material_override = material
+    parachute_root.add_child(line)
 
 func _build_procedural_soldier() -> void:
     _soldier_part(Vector3(0, 1.05, 0), Vector3(0.62, 0.78, 0.36), Color(0.17, 0.25, 0.18))
@@ -257,6 +316,25 @@ func _physics_process(delta: float) -> void:
         shoot()
 
 func _update_movement(delta: float) -> void:
+    if parachuting:
+        var drop_input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+        var drop_direction := (transform.basis * Vector3(drop_input.x, 0.0, drop_input.y)).normalized()
+        var glide_speed := 5.2
+        if Input.is_action_pressed("sprint"):
+            glide_speed = 7.0
+        velocity.x = move_toward(velocity.x, drop_direction.x * glide_speed, 8.0 * delta)
+        velocity.z = move_toward(velocity.z, drop_direction.z * glide_speed, 8.0 * delta)
+        velocity.y = -4.2 if not Input.is_action_pressed("sprint") else -6.0
+        move_and_slide()
+        if is_on_floor():
+            parachuting = false
+            velocity = Vector3.ZERO
+            if is_instance_valid(parachute_root):
+                parachute_root.queue_free()
+            if hud:
+                hud.show_message("LANDING COMPLETE  •  FIND WEAPONS")
+        return
+
     var keyboard := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
     var input_vector := (keyboard + mobile_move).limit_length(1.0)
     var direction := (transform.basis * Vector3(input_vector.x, 0.0, input_vector.y)).normalized()
