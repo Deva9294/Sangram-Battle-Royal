@@ -192,6 +192,8 @@ func _build_hud():
     layer.add_child(hud)
     hud.player = player
     player.hud = hud
+    if player.parachuting:
+        hud.show_message("PARACHUTE DEPLOYED  •  STEER TO LAND")
 
 func bot_eliminated(attacker = null):
     if attacker == player:
