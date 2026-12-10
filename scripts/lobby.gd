@@ -305,4 +305,5 @@ func _part(pos: Vector3, size: Vector3, color: Color, sphere := false):
     preview_root.add_child(mesh)
 
 func _deploy():
+    get_tree().root.set_meta("sangram_selected_operator", selected_operator)
     get_tree().change_scene_to_file("res://scenes/game.tscn")
